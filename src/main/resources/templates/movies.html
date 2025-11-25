@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Movies</title>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0b0c10;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            text-align: center;
+            padding: 20px 0;
+            color: #66fcf1;
+        }
+
+        .movie-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding-bottom: 50px;
+        }
+
+        .movie-card {
+            background-color: #1f2833;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(102, 252, 241, 0.3);
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .movie-details {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .movie-details h3 {
+            margin: 10px 0 5px;
+            font-size: 1.2rem;
+            color: #66fcf1;
+        }
+
+        .movie-details p {
+            margin: 5px 0 15px;
+            font-size: 1rem;
+            color: #c5c6c7;
+        }
+
+        .book-btn {
+            display: inline-block;
+            background-color: #45a29e;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .book-btn:hover {
+            background-color: #66fcf1;
+            color: #0b0c10;
+        }
+
+        @media (max-width: 900px) {
+            .movie-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .movie-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>🎬 Available Movies</h1>
+    
+
+    <div class="movie-container">
+        <div th:each="movie : ${movies}" class="movie-card">
+        <img th:src="${movie.imageUrl}" alt="Movie Poster">
+        
+            <div class="movie-details">
+                <h3 th:text="${movie.name}"></h3>
+                <p>Showtime: <span th:text="${movie.time}"></span></p>
+                <a th:href="@{/movies/select(name=${movie.name})}" class="book-btn">Book Tickets</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
